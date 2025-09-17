@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-container {
+            display: block;
+        }
+
+        .success-container {
+            display: none;
+        }
+
+        h2 {
+            color: #2c9f9f;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #2c9f9f;
+        }
+
+        .section-title {
+            color: #2c9f9f;
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+            text-align: center;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2c9f9f;
+        }
+
+        .radio-item label,
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background-color: #2c9f9f;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #258888;
+        }
+
+        .success-info {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .info-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .back-link {
+            color: #2c9f9f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .info-line {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Form Container -->
+        <div id="formContainer" class="form-container">
+            <h2>Your information:</h2>
+            <form id="surveyForm">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth:</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <h3 class="section-title">How did you hear about us?</h3>
+                <div class="form-group">
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="search" name="hearAbout" value="Search engine" required>
+                            <label for="search">Search engine</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="word" name="hearAbout" value="Word of mouth">
+                            <label for="word">Word of mouth</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="social" name="hearAbout" value="Social Media">
+                            <label for="social">Social Media</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="other" name="hearAbout" value="Other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Announcements:</h3>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cds" name="announcements" value="about CDs">
+                            <label for="cds">YES, about CDs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="email-announce" name="announcements" value="email announcements">
+                            <label for="email-announce">YES, email announcements</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Contact me by:</h3>
+                <div class="form-group">
+                    <select id="contactMethod" name="contactMethod" required>
+                        <option value="">Select contact method</option>
+                        <option value="Email only">Email only</option>
+                        <option value="Postal mail">Postal mail</option>
+                        <option value="Email or postal mail">Email or postal mail</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+
+        <!-- Success Container -->
+        <div id="successContainer" class="success-container">
+            <h2>Thank you for your submission!</h2>
+            <div class="success-info" id="submissionInfo">
+                <!-- Success information will be populated here -->
+            </div>
+            <a href="#" class="back-link" onclick="resetForm()">Back to survey</a>
+        </div>
+
+        <div class="copyright">
+            © Copyright Mike Murach & Associates
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Get regular form fields
+            for (let [key, value] of formData.entries()) {
+                if (key === 'announcements') {
+                    if (!data[key]) data[key] = [];
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Format date
+            if (data.dob) {
+                const date = new Date(data.dob);
+                data.dob = date.toISOString().split('T')[0];
+            }
+            
+            // Show success page
+            showSuccessPage(data);
+        });
+
+        function showSuccessPage(data) {
+            // Hide form, show success
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('successContainer').style.display = 'block';
+            
+            // Populate success info
+            let infoHTML = '';
+            
+            infoHTML += createInfoLine('First Name:', data.firstName || '');
+            infoHTML += createInfoLine('Last Name:', data.lastName || '');
+            infoHTML += createInfoLine('Email:', data.email || '');
+            infoHTML += createInfoLine('Date of Birth:', data.dob || '');
+            infoHTML += createInfoLine('Heard about us:', data.hearAbout || '');
+            
+            // Handle announcements
+            let announcementsText = '';
+            if (data.announcements && data.announcements.length > 0) {
+                if (data.announcements.includes('about CDs')) {
+                    announcementsText += 'Announcements 1: ✓\n';
+                }
+                if (data.announcements.includes('email announcements')) {
+                    announcementsText += 'Announcements 2: Email only\n';
+                }
+            } else {
+                announcementsText = 'No announcements selected';
+            }
+            
+            infoHTML += `<div class="info-line">
+                <span class="info-label">Announcements:</span>
+                <span class="info-value" style="white-space: pre-line">${announcementsText}</span>
+            </div>`;
+            
+            infoHTML += createInfoLine('Contact method:', data.contactMethod || '');
+            
+            document.getElementById('submissionInfo').innerHTML = infoHTML;
+        }
+
+        function createInfoLine(label, value) {
+            return `<div class="info-line">
+                <span class="info-label">${label}</span>
+                <span class="info-value">${value}</span>
+            </div>`;
+        }
+
+        function resetForm() {
+            // Show form, hide success
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('successContainer').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('surveyForm').reset();
+        }
+
+        // No default date - leave empty for user input
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form is ready - no default date set
+        });
+    </script>
+</body>
+</html>
